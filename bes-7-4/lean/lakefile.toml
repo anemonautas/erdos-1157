@@ -1,6 +1,10 @@
 name = "bes"
 version = "1.0.0"
-defaultTargets = ["BES"]
+defaultTargets = ["BES", "BESGlobal"]
 
 [[lean_lib]]
 name = "BES"
+
+[[lean_lib]]
+name = "BESGlobal"
+
