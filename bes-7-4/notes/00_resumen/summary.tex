@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\def\NoteName{Research summary}\def\NoteNo{00}\def\PageTotal{4}
+\input{../common.tex}
+\newcommand{\vis}{\ell^{\mathrm{vis}}}
+\begin{document}
+\pagehead{SECTION 1\quad / \quad PROVED RESULTS}{The Brown--Erd\H os--S\'os (7,4) problem}
+\lead{The conjecture remains open. This collection records proofs of reformulations, a reconstruction of a quadratic bound, and limitations of a spectral approach. The notes were prepared with AI assistance and await specialist review.}
+
+Let \(f_3(n,7,4)\) be the largest size of a simple family of triples on \(n\) vertices in which any four distinct triples cover at least eight vertices. The question is whether \(f_3(n,7,4)=o(n^2)\).
+
+\sub{From links to a shadow graph \hfill{\small Note 01, pp.\ 1--3}}
+Deleting at most \(2n/5\) triples for \(n\ge7\) makes the system linear. The link \(L_x\) at each vertex is then a matching. Two pairs in \(L_x\) allow at most one edge of the shadow graph \(G\) between them. This condition is also sufficient. With \(P\) intersecting pairs, \(U\) of them without a crossing, \(Z\) edge--outside-vertex pairs with no shadow adjacency and \(T\) loose triangles, double counting gives
+\[
+ P-U=3T,\qquad 3P+U+Z=(n-3)m,\qquad m=|H|.
+\]
+A loose triangle has three distinct pairwise intersections. The shadow has \(m+T\) triangles including \(m\) edge-disjoint ones. Triangle removal [CF12] makes the assertion \(T=o(n^3)\) equivalent to the original question.
+
+\band{\textbf{Literature reconstruction, Note 01, pp.\ 4--5.} Matching rectangles give a cut-norm approximation to the shadow by matrices bounded by \(1/2\). The triangle inequalities yield \(f_3(n,7,4)\le n^2/18+o(n^2)\). The attribution to Wu--Peng [WP26] has not been checked against the original.}
+
+\sub{The tripartite formulation \hfill{\small Notes 02--03}}
+A random tripartition retains \(2/9\) of the triples in expectation. After padding, let each part have size \(N\). For the partial permutation matrices \(A_x\) of the links in \(X\) put \(S_X=\sum_xA_x\) and
+\[
+ R_X(M)=\sum_x A_xM^\top A_x-S_X\odot M .
+\]
+This is the adjacency operator on crossed cells. The occupied cells form an independent set in each of the three cell graphs exactly when the system is admissible. Applying the operator to individual slices gives the same loose triangle tensor \(W\) in all three orientations. For \(\ell_i=\max(0,-\lambda_{\min}(R_i))\),
+\[
+ (T/N^3)^2\le\min_i\ell_i/N\le\max_i\ell_i/N\le\sqrt m/N .
+\]
+\aside{The proofs use the tip-support condition and a two-dimensional compression. See Note 02, pp.\ 2--5. The conditional stable-rank statement is summarized on page 4.}
+
+\pagehead{SECTION 2\quad / \quad BARRIERS AND CONSTRUCTIONS}{What compatibility permits}
+\sub{One link realizes every tournament}
+Take \(q\) triples \(xy_i z_i\). For each directed edge \(i\to j\) of a tournament on \(\{1,\ldots,q\}\), add \(a_{ij}y_i z_j\) with a fresh root \(a_{ij}\). Only \(x\) has multiple link edges, and each pair of them has exactly one crossing. The resulting system is admissible. Any argument using a forbidden orientation pattern inside one link alone therefore fails. The price is \(\binom q2\) private roots.
+
+\sub{Symmetrization identifies the three matrix operators}
+Write \(V=X\sqcup Y\sqcup Z\). Use three copies of \(V\) and include every permutation of every original triple. In a link, two edges with the same orientation of the original parts inherit the original test. With opposite orientations both crossings lie within parts and are absent. An ordered pair still has at most one completion.
+\[
+ \widehat N=3N,\quad \widehat m=6m,\qquad
+ \widehat\delta=\tfrac23\delta,\qquad
+ \widehat R_X=\widehat R_Y=\widehat R_Z.
+\]
+Any positive-density counterexample would thus yield one with identical matrix eigenspaces. The tensor maps \(L_i\) applying the common operator to different coordinate pairs can still differ.
+
+\sub{Signed weights defeat a maximum principle}
+Let \(P_\lambda\) be an orthogonal spectral projector of the common \(R\). Write \(H_\lambda=(I\otimes P_\lambda)h\), and let \(\tau\) exchange coordinates one and two. Then
+\[
+ \Gamma_{\lambda\mu}=\ip{H_\lambda}{\tau H_\mu},\qquad
+ \sum_\mu(\lambda-\mu)\Gamma_{\lambda\mu}=0 .
+\]
+This follows because \(h=\sum H_\lambda\) and \(W=\sum\lambda H_\lambda\) are symmetric. A weighted averaging argument at the most negative eigenvalue would require a sign restriction.
+
+Symmetrize the three triples \((0,0,1),(0,1,0),(1,0,0)\), using separate labels in the original parts. The nonzero blocks indexed by \(-1,0,1\) give
+\[
+ \Gamma=\begin{pmatrix}
+ 3/2&3&\color{rust}-3/2\\
+ 3&6&3\\
+ \color{rust}-3/2&3&3/2
+ \end{pmatrix}.
+\]
+\band{The negative off-diagonal entries occur for one loose triangle. The sign obstruction is exact and can also be reproduced numerically.}
+\aside{Proofs and computations appear in Note 01, p.\ 6 and Note 03, pp.\ 1--4.}
+
+\clearpage
+\pdfbookmark[2]{Behrend barriers for T and the negative spectrum}{barriersB}
+{\color{teal}\sffamily\bfseries\small SECTION 2\quad / \quad BARRIERS AND CONSTRUCTIONS \enspace (CONTINUED)\par}
+\vspace{2pt}{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont Why a fixed power saving fails\par}\vspace{3pt}
+\lead{The example below produces many loose triangles and large negative eigenvalues visible to the shadow in the same admissible system.}
+
+\sub{Start with an arithmetic progression-free set}
+For odd \(N\), choose \(B\subseteq\{1,\ldots,\lfloor N/4\rfloor\}\) without nonconstant three-term arithmetic progressions, of size \(N\exp(-O(\sqrt{\log N}))\) using Behrend's bound [Elkin08]. Form triples
+\[
+ (x,x+b,x+2b),\qquad x\in\mathbb Z/N\mathbb Z,\quad b\in B .
+\]
+Two coordinates determine the third. For a shadow triangle the differences \(y-x,z-y,(z-x)/2\) belong to \(B\) and form a progression after reordering. The short interval excludes wraparound. They all agree, so the triangle comes from a single triple. The base has \(T=0\) and density \(\delta=|B|/N\).
+
+After symmetrizing this regular base, the diagonal matrix with entries \(1,-1,0\) on the original parts is an eigenmatrix of eigenvalue \(-|B|\), stable rank \(2N\) and zero overlap with the shadow. This addresses the full spectrum.
+
+\sub{Make the large negative spectrum visible}
+Double each part. Put independently relabeled copies of the base in
+\[
+ X_1Y_0Z_0,\qquad X_0Y_1Z_0,\qquad X_0Y_0Z_1 .
+\]
+Two blocks share one part. For edges in distinct blocks sharing a root, a crossing has subscripts \(1,1\) and is absent. Edges in one block inherit its test. Each candidate in block \(000\) has three independently covered pairs of probability \(\delta\) each. If covered, it specifies a unique loose triangle. Some labeling therefore has \(N_*=2N,\ m_*=3m,\ T_*\ge\delta^3N^3\).
+
+Let \(\ell_i^{\mathrm{vis}}\) be the largest magnitude of a negative eigenvalue whose projector acts nontrivially on \(S_i\), taking zero if none exists. Note 03 (6) gives \(T_*^2\le N_*^2\ell_{*,i}^{\mathrm{vis}}m_*^{3/2}\) in every part. Therefore
+\band{\centering\(\displaystyle T_*\ge N_*^3e^{-O(\sqrt{\log N_*})},\qquad
+\min_i\ell_{*,i}^{\mathrm{vis}}\ge N_*e^{-O(\sqrt{\log N_*})}.\)}
+For any fixed \(\epsilon>0\), these examples exclude uniform bounds \(O(N^{3-\epsilon})\) for \(T\) and \(O(N^{1-\epsilon})\) for the minimum negative magnitude, visible or unrestricted. They are compatible with both little-\(o\) assertions.
+\aside{See Note 03, pp.\ 9--10 for the full construction and the distinction between an eigenvector and its eigenspace.}
+
+\pagehead{SECTION 3\quad / \quad OPEN QUESTIONS}{The estimates that remain open}
+\sub{Equivalent formulations}
+For every admissible linear tripartite sequence, the following three universal estimates have the same truth value. The last line can be restricted to symmetrized systems.
+\begin{center}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Estimate & Location\\\midrule
+\(T=o(N^3)\) & Note 01, p.\ 3\\
+\(\min_{i\in\{X,Y,Z\}}\ell_i=o(N)\) & Note 02, p.\ 5\\
+\(\norm{P_{\le-cN}S}_F=o(N)\) for every fixed \(c>0\) & Note 03, p.\ 10, (11)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each is equivalent to \(f_3(n,7,4)=o(n^2)\). These equivalences give no progress on the required asymptotic upper bound. In particular, proving the equivalence in (11) leaves its estimate open.
+
+\sub{What a counterexample would force}
+Suppose \(m\ge\delta N^2\) for fixed \(\delta>0\). After symmetrizing and extracting a subsequence, Note 03, pp.\ 5--8, derives constants \(b,c>0\) and symmetric matrices \(U\) in the spectral subspace \(\lambda\le-cN\) satisfying
+\[
+ \norm U_F=1,\quad \norm U_{\op}=o(1),\quad \ip U S\ge bN,\quad
+ \ip U{RS}\le-bcN^2 .
+\]
+The direction can combine eigenvectors. Both positive and negative matrix parts have diverging stable rank. Placing \(U\) in each pair of tensor coordinates with the unit constant vector on the other coordinate gives three almost orthogonal tensors. For each fixed \(r\),
+\[
+ \inf_{\rk_{\mathrm{CP}}K\le r}\norm{W-K}_F^2\ge(3b^2c^2-o(1))N^3 .
+\]
+
+\sub{Two questions for further work}
+\textbf{Operator structure.} Which quantitative restrictions follow jointly from the positive-semidefinite preserving map \(\Phi(M)=\sum_x A_xMA_x\) in the symmetric case and the square-zero conditions \((A_xA_u^\top)^2=0\) for distinct roots? In particular, can they control the overlap of a high-stable-rank negative direction with \(S\)?
+
+\textbf{Triangle structure.} Can one approximate the tip tensor \(W\) with squared error at most \(\epsilon N^3\) using rank bounded solely in terms of \(\epsilon\)? Such a result for every \(\epsilon>0\) would contradict the conditional lower bound above.
+\aside{See \texttt{docs/STATUS.md} for individual claims, \texttt{docs/REFERENCES.md} for source checks and \texttt{docs/VALIDATION.md} for the scope of Python and Lean verification.}
+\end{document}

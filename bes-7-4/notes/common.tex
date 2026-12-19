@@ -1,0 +1,46 @@
+% Common layout. Compile each article in its own directory.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[a4paper,top=25mm,bottom=24mm,left=22mm,right=22mm,headheight=15pt,headsep=13pt]{geometry}
+\usepackage{xcolor,fancyhdr,tikz}
+\usepackage[unicode,colorlinks=true,bookmarksopen=true]{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{152C40}
+\definecolor{teal}{HTML}{006862}
+\definecolor{muted}{HTML}{476178}
+\definecolor{light}{HTML}{E8F4F2}
+\definecolor{rust}{HTML}{A33E20}
+\hypersetup{linkcolor=teal,urlcolor=teal,pdftitle={BES (7,4) / \NoteName},pdfauthor={BES (7,4) contributors}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}BROWN--ERD\H OS--S\'OS \enspace / \enspace (7,4)}
+\fancyhead[R]{\small\sffamily\color{muted}NOTE \NoteNo\enspace / \enspace \NoteName}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}RESEARCH NOTES\quad / \quad 19 DEC 2026\quad / \quad CC BY 4.0}
+\fancyfoot[R]{\small\sffamily\bfseries\color{teal}\thepage\ \ / \ \ \PageTotal}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.18}
+\linespread{1.055}
+\raggedbottom
+\newcommand{\pagehead}[2]{%
+\ifnum\value{page}>0\relax\clearpage\fi
+\pdfbookmark[1]{#2}{pg\thepage}%
+{\color{teal}\sffamily\bfseries\small #1\par}\vspace{2pt}%
+{\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\addvspace{7pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak\vspace{-2pt}}
+\newcommand{\lead}[1]{{\sffamily\color{muted}#1\par}}
+\newcommand{\band}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent
+\colorbox{light}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{teal}#1}}\par\endgroup\smallskip}
+\newcommand{\result}[2]{\band{\hfill$\displaystyle #1$\hfill\makebox[0pt][r]{\small\sffamily #2}}}
+\newcommand{\aside}[1]{\par\smallskip{\sffamily\small\color{muted}#1\par}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cut}{\square}
+\AtBeginDocument{\color{ink}}

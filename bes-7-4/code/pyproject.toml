@@ -1,0 +1,17 @@
+[project]
+name = "bes-7-4"
+version = "1.0.0"
+description = "Finite checks for the Brown–Erdős–Sós (7,4) research notes"
+requires-python = ">=3.10"
+dependencies = ["numpy==2.2.6"]
+
+[dependency-groups]
+dev = ["pytest==8.4.2"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers"

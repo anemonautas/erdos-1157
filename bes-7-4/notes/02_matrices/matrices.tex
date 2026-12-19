@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\def\NoteName{Partial permutation matrices}\def\NoteNo{02}\def\PageTotal{6}
+\input{../common.tex}
+\begin{document}
+\pagehead{01\quad / \quad INCIDENCE TENSOR}{From six families of equations to three}
+\lead{Work over the reals. All matrix products are ordinary products unless marked with \(\odot\), the entrywise product.}
+
+Let \(H\subseteq X\times Y\times Z\) be a linear system with \(m\) triples. Each pair occurs in at most one triple. Its indicator tensor \(h\) gives three families of slices indexed cyclically.
+\result{A_x(y,z)=B_y(z,x)=C_z(x,y)=h_{xyz}.}{(1)}
+Every slice is a partial permutation matrix, with at most one 1 per row and per column. Within a family the supports are disjoint. Equation (1) gives the consistency constraints across families.
+
+\sub{Alternating products}
+For distinct roots \(x,u\) the entry \((y,b)\) of \(A_xA_u^\top\) counts walks \(y,z,b\) taking an edge of the first link and then one of the second. Its square counts alternating four-step walks. Matching and disjointness force four distinct edges. The endpoints can agree.
+
+In an admissible system any four distinct triples cover at least eight vertices. Consequently
+\[
+ (A_xA_u^\top)^2=0,\qquad (A_x^\top A_u)^2=0 .
+\]
+The first walk would use two roots in \(X\), two vertices in \(Z\) and at most three in \(Y\). The second exchanges \(Y,Z\). For either square-zero matrix \(P\), the image lies in the kernel. Its rank is at most half the dimension. Here active row and column index sets are also disjoint because \(P\) is a partial permutation matrix. See [GS23] for related path and coloring conditions.
+
+\sub{Why both tests in one part can pass}
+\begin{center}
+\begin{tabular}{c|cc}
+ & \(z_0\)&\(z_1\)\\\hline
+\(y_0\)&\(x_0\)&\(x_1\)\\
+\(y_1\)&\(x_2\)&\(x_0\)
+\end{tabular}
+\qquad\qquad
+\(\begin{aligned}
+ A_0&=I_2,\quad A_1=E_{01},\quad A_2=E_{10},\\
+ B_0^\top B_1&=E_{02}+E_{10},\\
+ (B_0^\top B_1)^2&=E_{12}\ne0.
+\end{aligned}\)
+\end{center}
+Indices start at zero and \(E_{ij}\) has a single 1 at \((i,j)\). The four displayed triples cover seven vertices. Both families of squares in \(X\) vanish for every pair of distinct roots. The \(B\) slices detect the obstruction.
+\aside{Page 3 gives the identity that removes the redundancy among the six tests.}
+
+\pagehead{02\quad / \quad CUBIC CONTRACTION}{A common trace for the three links}
+\lead{A loose triangle consists of three triples whose pairwise intersections are three different vertices. Its three remaining vertices are its tips.}
+
+\sub{The tip tensor}
+\result{W_{xyz}=\tr(A_xB_yC_z)-h_{xyz}
+=\sum_{a,b,c}h_{xbc}h_{ayc}h_{abz}-h_{xyz}.}{(2)}
+Here \(a,b,c\) run over \(X,Y,Z\) respectively. If two triples in a nonzero summand agree, linearity forces all three to agree. Their total contribution is \(h_{xyz}\). Each other nonzero summand is a loose triangle with intersections \(a,b,c\) and tips \(x,y,z\).
+
+Every loose triangle has exactly one such representation. Thus \(W\) has nonnegative integer entries and \(T=\sum_{x,y,z}W_{xyz}\) counts the triangles. Cyclicity of the trace gives the same tensor under simultaneous cyclic relabeling.
+
+\sub{The three missing pairs}
+Write \(S_X=\sum_x A_x\) for the shadow on \(Y\times Z\), with \(S_Y,S_Z\) defined cyclically. These matrices are binary by linearity. If \(W_{xyz}>0\), a triple covering any pair of tips would complete four triples on at most seven vertices. Hence admissibility is equivalent to
+\result{W_{xyz}\big(S_X(y,z)+S_Y(z,x)+S_Z(x,y)\big)=0\quad\text{for all }x,y,z.}{(3)}
+For the converse, four distinct linear triples on at most seven vertices use at least two vertices per part. A single vertex in one part would force four in each other part. Therefore two parts have exactly two vertices each. Injectivity of their projection fills a two-by-two rectangle.
+
+Some label from the remaining part appears twice, necessarily on a diagonal. The associated triples together with either of the other triples form a loose triangle. The fourth triple covers two tips, contradicting (3).
+
+\sub{Multiplicity is unbounded}
+For \(1\le i\le k\), take the triples
+\[
+ (0,i,i),\qquad(i,0,i),\qquad(i,i,0).
+\]
+The three edges of a loose triangle must use a common \(i\). Two triples of the same type meet at their zero coordinate and cannot be met at distinct nonzero coordinates by a third triple of a different type. Thus \(W_{000}=k\), all other entries vanish, and (3) holds.
+\aside{The local shape and diagonal implications are kernel-checked by \texttt{BES.obstruction} and \texttt{BES.diagonal}.}
+
+\pagehead{03\quad / \quad COMPATIBILITY DEFECTS}{Counting forbidden sets exactly}
+\lead{On this page we assume linearity, allowing violations of admissibility. Each defect matrix is indexed by two roots from the same part.}
+
+Let \(W_{(X)}\) and \(h_{(X)}\) have rows \(x\) and columns \((y,z)\). The following matrix records roots completing pairs of tips.
+\result{D_X=W_{(X)}h_{(X)}^\top
+ =\sum_{y\ne b}(B_y^\top B_b)^2=\sum_{z\ne c}(C_z C_c^\top)^2.}{(4)}
+
+\sub{Index proof}
+At entry \((x,u)\) the first sum of squares expands as
+\[
+ \sum_{y\ne b}\sum_{a,c,z} h_{xyc}h_{abc}h_{ayz}h_{ubz}.
+\]
+The first three factors describe (2) with tips \(x,b,z\). Restricting to \(y\ne b\) removes exactly the coincidences. The remaining terms also satisfy \(z\ne c\). Grouping instead by \(z,c\) gives the other sum in (4).
+
+Every summand is entrywise nonnegative. Hence \(D_X=0\) is equivalent to the vanishing of every square in either expression. By (3), admissibility is equivalent to \(D_X=D_Y=D_Z=0\). One expression per part suffices. So do both tests in each of two families.
+
+\sub{Counting four-edge subsets}
+Let \(d_X\) be the sum of the entries of \(D_X\). Let \(F_X\) count unordered sets of four triples using three vertices of \(X\) and two in each other part. Let \(P\) count Pasch configurations, which have two vertices per part. Here \(P\) differs from the intersecting-pair count of Note 01.
+\[
+ d_X=2F_X+4P,\qquad \ip{W}{h}=4P.
+\]
+In an \(F_X\) rectangle either of the two singly occurring labels can be the root of the triple closing a loose triangle across \(Y\times Z\). A Pasch allows any of its four triples to close the triangle, meeting all three tips. Only a Pasch has all three tips covered by a single triple.
+
+Adding over the three parts and eliminating \(P\) gives the total number of forbidden sets.
+\result{F_X+F_Y+F_Z+P=\frac{d_X+d_Y+d_Z}{2}-\frac54\ip{W}{h}.}{(5)}
+\aside{The Lean theorem \texttt{BES.defect\_count} checks the arithmetic from the multiplicities. The counting argument is given above.}
+
+\pagehead{04\quad / \quad CELL OPERATORS}{A self-adjoint exchange operator}
+Use the Frobenius inner product on real matrices indexed by \(Y\times Z\). Define
+\result{R_X(M)=\sum_{a\in X} A_a M^\top A_a - S_X\odot M.}{(6)}
+Two ones of \(A_a\) at \((y,c),(b,z)\) join the crossed cells \((y,z),(b,c)\). Subtraction removes the loops. Reversibility makes the operator self-adjoint, and linearity prevents multiple edges. In the standard cell basis \(R_X\) is the adjacency matrix of a simple graph.
+
+\sub{Independent sets}
+Write \(W_x(y,z)=W_{xyz}\). Expansion gives
+\[
+ R_X(A_x)=W_x,\qquad D_X(x,u)=\ip{R_X(A_x)}{A_u}.
+\]
+The system is admissible exactly when occupied cells form an independent set in each of the three cell graphs. From here through page 5 we assume admissibility.
+
+\sub{Compression to two matrices}
+Let \(S=S_X\), let \(J\) be the all-ones matrix, and set \(V=J-S\). Put \(d_a=|L_a|\) and \(U_X=\sum_a\binom{d_a}{2}-T\). Each pair of edges of a single link gives one cell edge. Exactly \(T\) edges join an occupied cell to an empty cell. The remaining \(U_X\) join two empty cells.
+\result{\ip{S}{R_XS}=0,\qquad\ip{S}{R_XV}=T,\qquad\ip{V}{R_XV}=2U_X.}{(7)}
+If \(T>0\), the quadratic form on \(sS+tV\) equals \(2stT+2t^2 U_X\), negative for \(t=1\) and sufficiently negative \(s\). Hence \(R_X\) has a negative eigenvalue.
+
+\sub{Common third moment}
+A triangle in \(R_X\) has cells \((y_i,z_i)\) in distinct rows and columns. Its three roots are distinct because each root contributes a matching. Let \(x_i\) be the root of the edge opposite cell \(i\). Its six triples are precisely
+\[
+ (x_i,y_j,z_k),\qquad i,j,k\ \text{pairwise distinct in }\{1,2,3\}.
+\]
+Cyclically exchanging the roles of the parts gives a triangle in each other operator. This correspondence is reversible and independent of the numbering. Each graph triangle contributes six closed three-step walks. Therefore
+\[
+ \tr(R_X^3)=\tr(R_Y^3)=\tr(R_Z^3).
+\]
+
+\pagehead{05\quad / \quad SPECTRAL CONSEQUENCES}{An equivalent asymptotic target}
+\lead{Pad all three parts to size \(N\) with isolated vertices. Throughout this note \(\ell_X\) uses the entire spectrum, including eigenvectors orthogonal to the shadow.}
+\sub{Size of the forced negative eigenvalue}
+Put \(\ell_X=\max(0,-\lambda_{\min}(R_X))\). Restrict the positive semidefinite operator \(R_X+\ell_X I\) to \(sS+tV\). In the parameters \(s,t\) its form has matrix
+\[
+ \begin{pmatrix}
+ \ell_Xm & T\\
+ T & 2U_X+\ell_X(N^2-m)
+ \end{pmatrix}.
+\]
+Its determinant yields
+\result{T^2\le\ell_X m\big(2U_X+\ell_X(N^2-m)\big).}{(8)}
+Neighbors \((b,c)\) of \((y,z)\) have distinct rows \(b\). Indeed \((b,z)\) fixes the root, which together with \(y\) fixes \(c\). Each neighbor has degree at most the number of triples through its row. Therefore every row sum of \(R_X^2\) is at most \(m\), giving \(\norm{R_X}_{F\to F}\le\sqrt m\le N\).
+
+Also \(2U_X\le(N-1)m\), since \(d_a\le N\). The parenthesis in (8) is at most \(N^3\). Applying the estimate in every part gives
+\result{\left(\frac{T}{N^3}\right)^2\le
+\frac{\min_i\ell_i}{N}\le\frac{\max_i\ell_i}{N}\le\frac{\sqrt m}{N},\qquad i\in\{X,Y,Z\}.}{(9)}
+Thus \(T\ge cN^3\) forces an eigenvalue at most \(-c^2N\) in each operator.
+
+\sub{Equivalence to the conjecture}
+If \(\min_i\ell_i=o(N)\) for every admissible sequence, (9) yields \(T=o(N^3)\). The shadow on \(3N\) vertices has \(m+T\) triangles including \(m\) edge-disjoint ones from triples. Triangle removal [CF12] forces \(m=o(N^2)\). The converse follows from (9).
+
+Note 01 gives linearization at cost \(O(n)\) and a tripartition retaining at least \(2/9\) of the surviving triples. Padding each part to size \(n\) changes the total vertex count by only a constant factor.
+\band{The target \(\min_i\ell_i=o(N)\) is equivalent to the conjecture. This equivalence gives no improved asymptotic upper bound.}
+
+\pagehead{06\quad / \quad FINITE CHECKS}{What the spectral test detects}
+\sub{Linearity alone allows a negative eigenvalue of order \(N\)}
+Let \(N\ge4\) be even and use residues modulo \(N\). For odd \(x\), set \(A_x(y,z)=1\) precisely when \(z=y+x\). For even \(x\), set \(A_x=0\). This gives a linear system with \(N^2/2\) triples.
+
+Take \(M_{yz}=(-1)^y+(-1)^z\). It vanishes on \(S_X\) because occupied pairs have opposite parity. Every odd root contributes
+\[
+ (A_xM^\top A_x)_{yz}=M_{z-x,y+x}=-M_{yz}.
+\]
+Thus \(R_X(M)=-(N/2)M\). For distinct odd roots the product \(A_xA_u^\top\) is an invertible permutation matrix. The required square-zero conditions fail. This example separates linearity from admissibility.
+
+\sub{Labeled enumeration}
+The first script fills a partial Latin square one cell at a time, allowing either an empty cell or a symbol unused in its row and column. Its independent oracle enumerates three-edge and four-edge subsets and counts distinct vertices in each part. All systems retain their labels. The empty system is included once.
+
+\begin{center}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+\textbf{Linear tripartite systems} & \(N=2\) & \(N=3\)\\
+\midrule
+All labeled systems & 35 & 11,776\\
+Admissible & 33 & 6,256\\
+Admissible with a loose triangle & 8 & 3,456\\
+Pass both \(X\) tests but fail the remaining test & 0 & 432\\
+Maximum admissible edge count & 3 & 6\\
+\bottomrule
+\end{tabular*}
+\end{center}
+All counts are integral. Eigenvalue comparisons use floating point. The operator norm slack is \(10^{-8}\) and the determinant slack in (8) is \(10^{-8}N^6\) for balanced systems. Other tolerances are listed in \texttt{docs/VALIDATION.md}.
+\sub{Reproduction}
+From \texttt{code/}, run each order with the locked environment.
+\begin{flushleft}\small\ttfamily
+uv run --locked python verificar\_BES\_7\_4.py --order 2\\
+uv run --locked python verificar\_BES\_7\_4.py --order 3
+\end{flushleft}
+\aside{[GS23] Gy\'arf\'as--S\'ark\"ozy on path constraints. [CF12] Conlon--Fox on graph removal. See \texttt{docs/REFERENCES.md}. Note 03 adds counts modulo isomorphism.}
+\end{document}

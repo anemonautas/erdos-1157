@@ -1,0 +1,17 @@
+# Tool environments and caches
+.venv/
+.lake/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# Typesetting intermediates. Compiled PDFs are tracked.
+*.aux
+*.out
+*.log
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

@@ -1,0 +1,258 @@
+\documentclass[11pt]{article}
+\def\NoteName{Negative eigenspaces}\def\NoteNo{03}\def\PageTotal{10}
+\input{../common.tex}
+\newcommand{\vis}{\ell^{\mathrm{vis}}}
+\begin{document}
+\pagehead{01\quad / \quad EXACT REDUCTION}{The three operators can coincide}
+\lead{The \((7,4)\) problem admits a reduction to a fully symmetric incidence tensor. This does not resolve the conjecture.}
+
+Let \(H\subseteq X\times Y\times Z\) have \(m\) triples and \(N\) vertices in each part. Assume each pair occurs at most once (linearity) and any four distinct triples cover at least eight vertices (admissibility). The conjecture would imply \(m=o(N^2)\).
+
+This case suffices. Connect triples sharing a pair. Four connected triples would use at most six vertices. Thus components have at most three triples. Two nontrivial components cannot share a vertex, since two intersecting supports of two-triple subfamilies give a violation. Keeping one triple per component costs \(O(n)\) deletions. A random tripartition retains \(2/9\) of the triples in expectation. Pad by isolated vertices as in Note 01.
+
+\sub{Exchange operators}
+For the indicator tensor \(h\) put \(A_x(y,z)=h_{xyz}\) and \(S_X=\sum_xA_x\). Use real matrices with the Frobenius inner product. The symbol \(\odot\) denotes entrywise multiplication.
+\result{R_X(M)=\sum_x A_xM^\top A_x-S_X\odot M.}{(1)}
+Two ones of \(A_x\) at \((y,c),(b,z)\) join cells \((y,z),(b,c)\). Linearity excludes multiple edges and the subtraction removes loops. Thus \(R_X\) is self-adjoint. Define the other operators cyclically.
+
+\sub{All six permutations}
+Let \(V=X\sqcup Y\sqcup Z\). Use three copies of \(V\) and include all six orderings of every triple. An ordered pair still determines its third label. In a linear tripartite system admissibility is equivalent to at most one occupied crossing between any two edges of the same link, as proved on page 2.
+
+For link edges with the same orientation of the original parts, the original crossing criterion applies. Opposite orientations place both crossings inside original parts, where the shadow is empty. The new system is admissible and satisfies
+\[
+ \widehat N=3N,\quad \widehat m=6m,\qquad
+ \frac{\widehat m}{\widehat N^2}=\frac{2m}{3N^2}.
+\]
+\band{After identifying the three copies of \(V\), we have \(\widehat R_X=\widehat R_Y=\widehat R_Z\). In particular a positive-density counterexample would yield one with identical matrix operators. The induced maps on three-index tensors still act on different pairs of coordinates.}
+
+\pagehead{02\quad / \quad INVARIANT SUBSPACES}{Which eigenvalues does the shadow see?}
+\sub{The crossing test and the loose triangle tensor}
+Two entries \((y,c),(b,z)\) in one link cannot have both \((y,z),(b,c)\) occupied. Their triples together with the two completing triples would use at most seven vertices. Conversely, four linear triples on at most seven vertices require at least two vertices per part. A singleton part would require four vertices in each of the others.
+
+Two parts therefore have exactly two vertices. The four projected cells fill a rectangle. A label in the third part repeats on a diagonal and the two crossings of its link are occupied. This proves the test. The local four-position argument is formalized in \texttt{lean/BES.lean}.
+\result{W_{xyz}=\sum_{a,b,c}h_{xbc}h_{ayc}h_{abz}-h_{xyz},\qquad T=\sum_{x,y,z}W_{xyz}.}{(2)}
+The subtraction removes coincidences, which by linearity are identical triples. Every remaining nonzero term is a loose triangle with intersections \(a,b,c\) and tips \(x,y,z\). Pairs between tips are absent by admissibility. Applying (1) to \(A_x\) gives \(W_x\). The identity holds on each axis.
+
+\sub{The diagonal block}
+In the symmetrized tensor each link is a symmetric matching matrix. Let \(G\) be the adjacency matrix of the original shadow on \(V\). Then
+\result{\widehat R(\diag(v))=\diag(Gv).}{(3)}
+Indeed each shadow edge is exchanged in exactly one link. All diagonal cells of the new shadow are zero. This whole block is therefore orthogonal to the shadow. The Rayleigh quotient of the vector constant \(1,-1,0\) on \(X,Y,Z\) is \(-m/N\), as there are \(m\) shadow edges between \(X,Y\). Already this block has an eigenvalue at most \(-m/N\).
+
+Each ordered block between different original parts, for instance \(Y\times Z\), is also invariant. The only possible roots lie in \(X\) and the restriction acts exactly as \(R_X\). The new shadow lies in the sum of the six ordered off-part blocks.
+
+\sub{A basis-independent definition}
+An eigenvalue \(\lambda\) is \emph{visible} if the orthogonal spectral projector \(P_\lambda\) satisfies \(P_\lambda S\ne0\). One hidden eigenvector need not make its entire eigenspace invisible.
+\aside{From now on \(N\) is the size of one part of the system under discussion. The full negative magnitude \(\ell\) of Note 02 and its visible version \(\vis\) can differ.}
+
+\pagehead{03\quad / \quad COMPATIBILITY EQUATIONS}{A common tensor constrains the eigenvectors}
+\sub{Changing the active pair of coordinates}
+Let \(L_X\) act on tensors by applying \(R_X\) to \(Y,Z\) at each fixed \(x\). Define \(L_Y,L_Z\) cyclically. The expansion on page 2 gives
+\result{L_Xh=L_Yh=L_Zh=W.}{(4)}
+For a Frobenius-orthonormal eigenbasis \(U_i\) of \(R_X\), let \(R_XU_i=\lambda_iU_i\) and \(a_i(x)=\ip{A_x}{U_i}\). Then \(\ip{W_x}{U_i}=\lambda_i a_i(x)\). Since \(W_x\) is orthogonal to every \(A_u\),
+\[
+ \sum_i\lambda_i a_i a_i^\top=0.
+\]
+Thus the sums of \(|\lambda_i|a_i a_i^\top\) over the positive and negative eigenvalues are equal.
+
+For \(R_Y\), take eigenmatrices \(V_j\) on \(Z\times X\) with eigenvalues \(\mu_j\) and coefficients \(b_j(y)\). Expand \(h,W\) in this basis and contract the \(y,z\) indices against \(U_i\). For each cyclic choice we obtain
+\[
+ a_i=\sum_j(U_iV_j)^\top b_j,\qquad
+ \sum_j(\lambda_i-\mu_j)(U_iV_j)^\top b_j=0.
+\]
+
+\sub{Grouping by eigenvalue}
+In the fully symmetric case let \(H_\lambda\) have slices \(P_\lambda A_x\) for the common \(R\). Let \(\tau\) exchange the first two indices and \(\Lambda\) be the vector of distinct eigenvalues. Define
+\[
+ v_\lambda=\norm{H_\lambda}_F^2,\quad
+ \Gamma_{\lambda\mu}=\ip{H_\lambda}{\tau H_\mu},\quad D=\diag(v).
+\]
+\result{\Gamma\one=D\one,\qquad\Gamma\Lambda=D\Lambda,\qquad -D/2\preceq\Gamma\preceq D.}{(5)}
+The first two identities follow from the symmetry of \(\sum H_\lambda=h\) and \(\sum\lambda H_\lambda=W\), together with orthogonality. Each \(H_\lambda\) is symmetric in its last two indices because \(R\) commutes with transposition. For \(K=\sum_\lambda t_\lambda H_\lambda\), averaging over all six permutations gives
+\[
+ 3\norm{\operatorname{Sym}(K)}_F^2=\norm K_F^2+2\ip K{\tau K}.
+\]
+The symmetrizer is an orthogonal projector. Its squared output norm lies between zero and \(\norm K_F^2\), proving the matrix inequalities in (5).
+\aside{In particular \(\sum_\mu(\lambda-\mu)\Gamma_{\lambda\mu}=0\). The next page shows why a maximum principle using nonnegative weights fails.}
+
+\pagehead{04\quad / \quad SIGN AND PROJECTION}{Signed weights and visible negative mass}
+\sub{An exact example}
+Symmetrize \((0,0,1),(0,1,0),(1,0,0)\), keeping labels from different parts distinct. Let \(B\) be the part of \(h\) whose first index is a degree-one vertex of the original system. It contains six entries. The operator \(L_X\) exchanges \(B,W\) and kills \(h-B\). Indeed, two tips in different classes have a unique common neighbor in the shadow and exchange with the two opposite intersections. For an original intersection as root the remaining pair admits no exchange.
+
+Hence \(H_{\pm1}=(B\pm W)/2\) and \(H_0=h-B\). Swapping the first two indices sends the support of \(B\) into that of \(h-B\), while \(\tau W=W\). The blocks with \(v_\lambda>0\), ordered \(-1,0,1\), give
+\[
+ \Gamma=\begin{pmatrix}
+ 3/2&3&\color{rust}-3/2\\
+ 3&6&3\\
+ \color{rust}-3/2&3&3/2
+ \end{pmatrix}.
+\]
+Thus (5) permits negative weights even for one loose triangle.
+
+\sub{Bounding the visible spectrum}
+Return to general tripartite systems. For \(R=R_X,\ S=S_X\) put \(w_\lambda=\norm{P_\lambda S}_F^2\) and \(\vis=\max(\{0\}\cup\{-\lambda:w_\lambda>0\})\). Each row sum of \(R^2\) is at most \(m\), since neighboring cells have different rows and their degrees are bounded by the triple counts in those rows. Thus \(\norm R_{F\to F}\le\sqrt m\).
+
+The occupied cells are independent. If \(J\) is the all-ones matrix, (2) gives \(\ip J{RS}=T\). Hence \(\sum w_\lambda=m,\ \sum\lambda w_\lambda=0\) and
+\result{\frac{T^2}{N^2}\le\norm{RS}_F^2=\sum_\lambda\lambda^2w_\lambda\le\vis m^{3/2}.}{(6)}
+The last step sums \((\lambda+\vis)(\sqrt m-\lambda)w_\lambda\ge0\). Set \(t=T/N^3\). Since \(\lambda^2\le N|\lambda|\), the negative weighted mass \(\sum_{\lambda<0}|\lambda|w_\lambda\) is at least \(t^2N^3/2\). Eigenvalues of magnitude below \(t^2 N/4\) account for at most \(t^2N^3/4\). Dividing the remaining mass by the maximum possible magnitude \(N\) gives
+\result{\sum_{\lambda\le-t^2 N/4}w_\lambda\ge t^2N^2/4.}{(7)}
+
+\pagehead{05\quad / \quad STABLE RANK \enspace 1 OF 2}{What positive density would require}
+\sub{Conditional proposition}
+Suppose an admissible linear tripartite sequence has \(m\ge\delta N^2\) for fixed \(\delta>0\) and \(N\to\infty\). Along a subsequence there are constants \(c,b>0\) and real matrices \(U_N\) in the spectral subspace of \(R_X\) for eigenvalues \(\lambda\le-cN\) satisfying
+\result{\norm{U_N}_F=1,\qquad\norm{U_N}_{\op}=o(1),\qquad\ip{U_N}{S_X}\ge bN.}{(8)}
+Here \(\norm\cdot_{\op}\) on matrices is the usual largest singular value. The stable rank \(\norm{U_N}_F^2/\norm{U_N}_{\op}^2\) tends to infinity. Successive extraction handles all three parts on one subsequence. In a fully symmetric system the same matrix can be used in each part.
+
+\sub{Step 1. Approximation of the shadow}
+Write \(S=S_X\), \(R=R_X\). After extracting a subsequence, the ordered singular values \(\sigma_{j,N}\) of \(S/N\) converge individually to \(s_j\). Their squared sum is at most one, so \(\sum_j s_j^2\le1\). Choose \(k_N\to\infty\) sufficiently slowly by diagonalization that
+\[
+ \sum_{j\le k_N}|\sigma_{j,N}^2-s_j^2|=o(1).
+\]
+Let \(D_0\) be the truncation of \(S\) at \(k_N\). Then \(\norm{S-D_0}_{\op}=o(N)\) since \(\sigma_{k_N+1,N}\le(k_N+1)^{-1/2}\). For each \(\epsilon>0\), truncating the tail of \(\sum_j s_j^2\) gives a fixed rank approximation to \(D_0\) within \(\epsilon N\) in Frobenius norm.
+
+Rows of any such truncation have norm at most \(\sqrt N\), since they are projections of rows of \(S\). In the fixed rank approximation, cluster rows using a finite net of radius \(\epsilon\sqrt N\). The orthogonal projection \(P\) averaging within clusters has bounded rank. Comparing to the net centers and using the truncation error gives
+\[
+ \norm{D_0-PD_0}_F\le3\epsilon N .
+\]
+Since \(\norm{P(S-D_0)}_F\le\sqrt{\rk(P)}\,\norm{S-D_0}_{\op}=o(N)\), row means \(PS\) approximate \(D_0\) to arbitrary fixed accuracy on scale \(N\). These means lie in \([0,1]\). Clipping \(D_0\) to that interval therefore costs \(o(N)\) in Frobenius norm. Call the result \(D\) and write \(F=S-D\).
+\band{We have \(\norm F_F\le N\) and \(\norm F_{\op}=o(N)\). For each fixed tolerance, \(D\) can be approximated by row means of \(S\) over a partition with a bounded number of classes.}
+
+\pagehead{06\quad / \quad STABLE RANK \enspace 2 OF 2}{Extracting a negative direction}
+\sub{Step 2. A positive contribution of cubic order}
+Choose the partition from page 5 with \(K\) classes and \(\norm{D-PS}_F\le\eta N\), where \(\eta=\delta^5/1024\). Some class \(I\) of size \(q\ge\delta N/(4K)\) has column means \(b_z=q^{-1}\sum_{y\in I}S_{yz}\) satisfying
+\[
+ \frac1N\sum_z b_z\ge\delta/2,\qquad
+ \sum_{y\in I,z}|D_{yz}-b_z|\le\delta^4 qN/128.
+\]
+Classes meeting the first condition have total row weight at least \(\delta/2\). The total absolute error is at most \(\eta N^2\), so classes failing the second weigh at most \(\delta/8\). The classes too small weigh at most \(\delta/4\).
+
+In \(\ip D{RD}\) keep only ordered pairs of distinct entries in one link with both rows in \(I\). All discarded terms are nonnegative. Replace each crossed weight \(D_{yz}\) by \(b_z\). The resulting sum is \(\sum_x p_x^2\), less at most \(qN\) for coincident entries, where \(p_x=\sum_{y\in I,z} A_x(y,z)b_z\).
+
+Each crossed cell occurs at most \(q\) times in either position, since choosing the other row fixes the root. The replacement error is at most \(2q\sum_{y\in I,z}|D_{yz}-b_z|\). Now \(\sum_x p_x=q\sum_z b_z^2\ge qN\delta^2/4\). Cauchy--Schwarz gives
+\result{\ip D{RD}\ge\delta^4q^2N/16-qN-\delta^4q^2N/64\ge aN^3}{(9)}
+for some fixed \(0<a\le1\) and all large \(N\), since \(K\) is bounded.
+
+\sub{Step 3. Spectral filtering}
+By (1), \(\norm{RM}_{\op}\le(N+\sqrt N)\norm M_{\op}\). Each slice is a contraction and \(\norm{S\odot M}_{\op}\le\norm M_F\le\sqrt N\norm M_{\op}\). Thus \(\norm{RF}_{\op}=o(N^2)\). A fixed rank approximation to \(D\) has nuclear norm \(O(N)\) and its error pairs against \(\norm{RF}_F\le N^2\). Letting the approximation error tend to zero gives \(\ip D{RF}=o(N^3)\).
+
+Since \(\ip S{RS}=0\), for \(f=F/N,\ Q=R/N\) we get \(\ip f{Qf}\le-a/2\). Choose continuous \(0\le g\le1\) on \([-1,1]\), equal to 1 up to \(-a/4\) and zero from \(-a/8\) onwards. As \(\norm f_F\le1\), the mass below \(-a/4\) is at least \(a/4\). Hence \(\ip f{g(Q)f}\ge a/4\).
+
+For every fixed polynomial \(p\), \(\norm{p(Q)f}_{\op}=o(1)\). Also \(\norm{(g-p)(Q)f}_{\op}\le\norm{g-p}_\infty\) by the Frobenius spectral theorem. Uniform approximation yields \(\norm{B}_{\op}=o(1)\) for \(B=g(Q)f\). The fixed rank argument gives \(\ip{D/N}B=o(1)\). Thus \(\ip{S/N}B\ge a/4-o(1)\) and \(a/4-o(1)\le\norm B_F\le1\). Normalizing \(B\) proves (8) with \(c=b=a/8\).
+
+\pagehead{07\quad / \quad EIGENVECTOR CONSTRAINTS}{The two signs of an eigenmatrix}
+\lead{The eigenvalue of \(R\) and the eigenvalues of its matrix eigenvector \(U\) are different objects.}
+
+\sub{Mass in one row}
+Write \(d_y\) for the number of triples through \(y\). Each sum in row \(y\) of \(RM\) has at most \(d_y\) terms. An input \(M_{bc}\) appears at most once in that row, as \((y,c)\) fixes the root and this root together with \(b\) fixes \(z\). Cauchy--Schwarz gives \(\norm{(RM)_{y,:}}_2^2\le d_y\norm M_F^2\).
+
+If \(U\) belongs to the spectral subspace \(|\lambda|\ge cN\) with \(\norm U_F=1\), apply the inverse of \(R\) on this subspace to \(U\) to obtain \(M\). Thus
+\[
+ \norm{U_{y,:}}_2^2\le\frac{d_y}{c^2N^2}\le\frac1{c^2N}.
+\]
+The column estimate follows in the same way.
+
+\sub{A sum of squares for the common tensor}
+For fully symmetric \(h\) take any symmetric \(U\) with orthonormal eigenvectors \(v_i\) and eigenvalues \(u_i\). Put \(t_{ijk}=h(v_i,v_j,v_k)\) by trilinearity and \(\Phi(U)=\sum_x A_xUA_x\). Orthogonality gives
+\[
+ \ip U{\Phi(U)}=\sum_{ijk}t_{ijk}^2u_i u_j,\qquad
+ \sum_{ijk}t_{ijk}^2u_i^2=\sum_y d_y (U^2)_{yy},
+\]
+using orthogonality of distinct slices in the second identity. Symmetry of \(t\) now gives
+\band{\centering\(\displaystyle
+ \ip U{RU}+\norm{S\odot U}_F^2+\frac12\sum_y d_y(U^2)_{yy}
+ =\frac16\sum_{ijk}t_{ijk}^2(u_i+u_j+u_k)^2.\)}
+Every eigenvalue on symmetric matrices is therefore at least \(-1-\max_y d_y/2\).
+
+\sub{Both signs in the direction from (8)}
+Symmetrize the matrix in (8) and normalize. This stays in the subspace since \(R\) commutes with transpose. The norm before renormalization is at least \(b\) by symmetry of \(S\). Decompose \(U=U_+-U_-\) into positive semidefinite parts with orthogonal supports.
+
+Since \(\Phi\) preserves the positive semidefinite cone and has Frobenius operator norm at most \(N\),
+\[
+ -cN+1\ge\ip U{\Phi(U)}\ge-2N\norm{U_+}_F\norm{U_-}_F .
+\]
+Each part has Frobenius norm at least \(c/4\) for large \(N\), while both matrix operator norms tend to zero. Both stable ranks diverge. This direction may combine different negative eigenspaces.
+
+\pagehead{08\quad / \quad TENSOR COMPATIBILITY}{Three nearly orthogonal directions}
+\sub{Correlation with loose triangles}
+In the symmetric setting of (8) one can require \(\ip U{RS}\le-bcN^2\) as well. Indeed, \(QB\) from page 6 has matrix operator norm \(o(1)\) and Frobenius norm at most one. Hence \(\ip{QB}{D/N}=o(1)\). Because \(g\) is nonnegative and supported on \([-1,-c]\),
+\[
+ \ip B{Q(S/N)}=\ip{g(Q)f}{Qf}+o(1)
+ \le-c\ip{g(Q)f}f+o(1).
+\]
+The right side is at most \(-ca/4+o(1)\). Taking the symmetric part preserves these scalar products since \(S,RS\) are symmetric. Normalizing gives the desired bound for large \(N\), as \(b=a/8\).
+
+\sub{Three placements of one matrix}
+Let \(e=\one/\sqrt N\). Define three unit tensors
+\[
+ V_X(x,y,z)=e_xU_{yz},\quad V_Y(x,y,z)=e_yU_{zx},\quad V_Z(x,y,z)=e_zU_{xy}.
+\]
+Contracting two coordinates yields
+\band{\centering\(\displaystyle\ip{V_X}{V_Y}=\ip{V_Y}{V_Z}=\ip{V_Z}{V_X}=\norm{Ue}_2^2=o(1).\)}
+The same matrix appears in different pairs of coordinates. Each \(V_i\) lies in the negative spectral subspace of its own \(L_i\). For each \(i\), contracting against \(h,W\) gives
+\[
+ \ip{V_i}h=\frac{\ip U S}{\sqrt N}\ge b\sqrt N,\qquad
+ \ip{V_i}W=\frac{\ip U{RS}}{\sqrt N}\le-bcN^{3/2}.
+\]
+
+\sub{An obstruction to bounded tensor rank}
+Let \(K\) be a sum of at most \(r\) real simple tensors, with \(r\) fixed. For the lower bound we can assume \(\norm{W-K}_F\le4N^{3/2}\), since larger errors already suffice. Contracting \(W\) against \(e\) on any index gives \(RS/\sqrt N\), of Frobenius norm at most \(N^{3/2}\). The corresponding contraction of \(K\) has rank at most \(r\) and norm at most \(5N^{3/2}\).
+
+By duality of nuclear and operator norms we obtain
+\[
+ |\ip{V_i}K|\le5\sqrt r N^{3/2}\norm U_{\op}=o(N^{3/2}).
+\]
+Testing \(W-K\) against \(V_X+V_Y+V_Z\), of norm \(\sqrt{3+o(1)}\), gives
+\band{\centering\(\displaystyle \inf_{\rk_{\mathrm{CP}}K\le r}\norm{W-K}_F^2\ge(3b^2c^2-o(1))N^3.\)}
+\aside{This is a necessary condition along a hypothetical positive-density subsequence. It uses rank measured by the number of simple tensors.}
+
+\pagehead{09\quad / \quad CONSTRUCTION}{Near-linear visible eigenvalues}
+\sub{Three independently labeled copies}
+Start with any admissible linear system on \(N\) vertices per part with \(m\) triples and density \(\delta=m/N^2>0\). Double each part. In each of the following blocks put one copy, independently permuting its labels in all three parts.
+\[
+ X_1Y_0Z_0,\qquad X_0Y_1Z_0,\qquad X_0Y_0Z_1.
+\]
+Distinct blocks share just one part. Linearity is preserved. For two triples in one block with a common root, crossings can only come from the same block. For triples in different blocks with a common root, one crossed pair has subscripts \(1,1\), absent throughout. The test on page 2 proves admissibility.
+
+At \((x,y,z)\in X_0\times Y_0\times Z_0\), the three pairs come from three different blocks. They are occupied independently with probability \(\delta\) each. If all appear, they determine a loose triangle since block \(000\) is empty. Distinct choices give different triangles because their intersection labels recover \(x,y,z\). Taking expectations gives a realization with
+\[
+ N_*=2N,\qquad m_*=3m,\qquad T_*\ge\delta^3N^3 .
+\]
+Applying (6) to each orientation \(i\) of this realization gives
+\result{\frac{\ell^{\mathrm{vis}}_{*,i}}{N_*}\ge
+ \frac{T_*^2}{N_*^3m_*^{3/2}}\ge\frac{\delta^{9/2}}{8\cdot3^{3/2}}.}{(10)}
+
+\sub{A Behrend base}
+For large odd \(N\), take a set \(B\subseteq\{1,\ldots,\lfloor N/4\rfloor\}\) without nonconstant three-term arithmetic progressions, of size at least \(N\exp(-O(\sqrt{\log N}))\) by Behrend's bound [Elkin08]. Use triples \((x,x+b,x+2b)\) modulo \(N\) for \(b\in B\).
+
+The system is linear. If all pairs of \((x,y,z)\) occur, the residues \(y-x,z-y,(z-x)/2\) belong to \(B\). The first two sum to twice the third, without modular wraparound. They coincide, so the triple itself is present. Thus the base is admissible and has \(T=0\).
+
+\band{The three-copy construction with \(\delta=|B|/N\) yields simultaneously
+\[
+ T_*\ge N_*^3\exp(-O(\sqrt{\log N_*})),\qquad
+ \min_i\ell^{\mathrm{vis}}_{*,i}\ge N_*\exp(-O(\sqrt{\log N_*})).
+\]
+It excludes any fixed power saving for either quantity. Both little-\(o\) targets remain possible.}
+
+\pagehead{10\quad / \quad STATUS AND CHECKS}{The projection estimate remains open}
+\sub{A criterion in terms of projectors}
+For symmetrized systems of size \(N\) per part, let \(P_{\le-cN}\) be the spectral projector of \(R\) for eigenvalues at most \(-cN\). The conjecture is equivalent to the following assertion for every fixed \(c>0\) along every admissible symmetrized sequence.
+\result{\frac1N\norm{P_{\le-cN}S}_F\longrightarrow0.}{(11)}
+If the conjecture holds, \(\norm S_F=\sqrt m=o(N)\). Conversely a failure gives a positive-density symmetrized sequence by page 1. Then (8) contradicts (11) by Cauchy--Schwarz.
+
+There is also a shorter route via page 9, symmetrization and (7). Symmetrization multiplies \(T\) by six. The three intersections of each original loose triangle can be ordered in six ways, fixing the positions of all tips. Conversely an intersection in each coordinate of a symmetrized loose triangle has a different original part label, recovering the original triangle. Thus positive density in the base forces a positive lower bound on \(T/N^3\) in the symmetrized lift.
+
+\sub{A hidden diagonal direction}
+Every vertex of the progression base on page 9 has degree \(d=|B|\). After symmetrizing, take \(v\) constant \(1,-1,0\) on the original parts. Then \(Gv=-dv\). By (3), \(\diag(v)\) is a common eigenmatrix of eigenvalue \(-d\) and stable rank \(2N\) in the original dimensions. It has zero inner product with the shadow.
+
+The three-copy example forces visible eigenvalues of nearly linear magnitude. Estimate (11) concerns the joint projection at linear scale. By (8) it would suffice to rule out macroscopic overlap in unit directions of diverging stable rank.
+
+\sub{Scope of the computation}
+The second script enumerates all labeled linear systems. It tests admissibility directly, then performs spectral checks on one representative per admissible orbit under independent label permutations and permutations of the three parts, including its symmetrization.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Order & All & Admissible & Admissible orbits\\\midrule
+2 & 35 & 33 & 5\\
+3 & 11,776 & 6,256 & 21\\\bottomrule
+\end{tabular}
+\end{center}
+\aside{Run \texttt{uv run --locked python verificar\_autoespacios\_BES.py} from \texttt{code/}. The counts are exact. Eigensolver checks use the tolerances in \texttt{docs/VALIDATION.md}. See [Elkin08] for Behrend's bound and [KSW26] for historical context in \texttt{docs/REFERENCES.md}.}
+\end{document}

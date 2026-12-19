@@ -1,0 +1,18 @@
+BES (7,4) research notes and software
+Copyright (c) 2026 BES (7,4) contributors
+
+The following licenses apply to different parts of this repository.
+
+The mathematical notes, their LaTeX sources and figures, compiled PDFs,
+README.md, CITATION.cff and prose documentation in docs/ are licensed
+under the Creative Commons Attribution 4.0 International License
+(SPDX identifier CC-BY-4.0). See LICENSES/CC-BY-4.0.txt or
+https://creativecommons.org/licenses/by/4.0/legalcode.en .
+
+The code in code/ and lean/, tests, build scripts including notes/build.py,
+and project configuration are licensed under the MIT License
+(SPDX identifier MIT). The full terms are in LICENSES/MIT.txt.
+
+These notices cover the contributions to this edition. Third-party works
+cited in the notes and external software retain their own licenses.
+Suggested attribution is given in CITATION.cff.

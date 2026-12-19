@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\def\NoteName{Link graphs}\def\NoteNo{01}\def\PageTotal{6}
+\input{../common.tex}
+\begin{document}
+\pagehead{01\quad / \quad LOCAL STRUCTURE}{Compatibility of two links}
+\lead{Call a simple triple system admissible if any four distinct triples cover at least eight vertices. A linear system uses each pair at most once. Write \(n\ge7\) for the number of vertices.}
+
+\sub{Reduction to linear systems}
+Join triples sharing a pair. Four connected triples would span at most six vertices, since each new triple in a connected ordering adds at most one vertex. Thus every component has at most three triples.
+
+A three-triple component spans at most five vertices. Any other triple meeting it would give a violation. If there are at least four triples in total, such a component must span exactly five vertices, since even a disjoint fourth triple could add only three. Two-triple components span four vertices each and cannot intersect one another.
+
+Keeping one triple per component deletes at most \(2n/5\) triples. The components needing deletions have disjoint supports and cost two deletions per five vertices or one per four. When there are at most three triples altogether, two deletions suffice.
+
+\sub{Consistency and alternating paths}
+For distinct vertices the condition
+\[
+ ab\in L_x\iff xb\in L_a\iff xa\in L_b
+\]
+is necessary and sufficient for a family of simple graphs \(L_x\) on the other vertices to come from a single hypergraph. In the linear case each \(L_x\) is a matching. Let \(G\) be the shadow graph, whose edges are pairs covered by triples.
+
+For \(x\ne y\) restrict both links to vertices outside \(\{x,y\}\), then take their union. This removes both representations of a possible triple \(xyz\).
+\band{Admissibility is equivalent to requiring each nontrivial component of this union to be a path of length at most two if \(xy\in G\), and at most three otherwise.}
+
+\begin{center}
+\begin{tikzpicture}[x=0.88cm,y=0.76cm,line width=1.1pt,every node/.style={font=\small\sffamily}]
+\foreach \i in {0,1,2,3} \fill (\i,0) circle (2.1pt);
+\draw[teal] (0,0)--(1,0) (2,0)--(3,0);\draw[dashed] (1,0)--(2,0);
+\node at (1.5,-.88) {Three if \(xy\in G\)};
+\foreach \i in {5,6,7,8,9} \fill (\i,0) circle (2.1pt);
+\draw[teal] (5,0)--(6,0) (7,0)--(8,0);\draw[dashed] (6,0)--(7,0) (8,0)--(9,0);
+\node at (7,-.88) {Four for all roots};
+\foreach \i in {12,13.4} \foreach \j in {-.43,.43} \fill (\i,\j) circle (2.1pt);
+\draw[teal] (12,-.43)--(13.4,-.43) (12,.43)--(13.4,.43);
+\draw[dashed] (12,-.43)--(12,.43) (13.4,-.43)--(13.4,.43);
+\node at (12.7,-.88) {Four-cycle};
+\end{tikzpicture}
+\end{center}
+\aside{Forbidden patterns. Solid and dashed edges belong to different links.}
+Four consecutive alternating edges use at most five vertices besides the roots. If \(xyz\) is present, three consecutive edges and that triple already suffice. The converse follows on the next page.
+
+\pagehead{02\quad / \quad CHARACTERIZATION}{At most one crossing}
+\lead{The following local test uses only link edges and the shadow adjacency matrix \(A\).}
+
+\sub{The crossing criterion}
+For any root \(x\) and any two distinct edges \(ab,cd\in L_x\), admissibility implies
+\result{A_{ac}+A_{ad}+A_{bc}+A_{bd}\le 1.}{(1)}
+Two crossings would require different triples. A single triple covering both would contain one of the pairs \(ab,cd\), contrary to linearity. The two new triples and the original pair at \(x\) would cover at most seven vertices.
+
+\sub{Sufficiency of both local criteria}
+Suppose four distinct triples of a linear system use at most seven vertices. A vertex in all four would require nine vertices. Consider the maximum degree within the four triples.
+
+\textbf{Maximum degree three.} Three triples through \(x\) have six distinct other vertices. The fourth triple must take one from each of their pairs. After relabeling we have
+\[
+ xab,\qquad xcd,\qquad xef,\qquad ace .
+\]
+At root \(a\), the edges \(xb,ce\) have the crossings \(xc,xe\). In the restricted links of \(x,a\) the path \(d,c,e,f\) has length three and \(xa\in G\). This violates both criteria.
+
+\textbf{Maximum degree two.} Twelve incidences on at most seven vertices give at least five vertices of degree two. Each represents a distinct pairwise intersection by linearity. The intersection graph on the four triples is \(K_4\) with at most one edge missing.
+
+Choose two vertices of degree three in this graph. Write their triples as \(xab,xcd\), where \(x\) is their common root. Each remaining triple meets both pairs. These meetings use different endpoints by the degree bound. Relabel to obtain
+\[
+ xab,\qquad xcd,\qquad acu,\qquad bdv ,
+\]
+where \(u=v\) is allowed. The two crossings violate (1). In the restricted links of \(a,d\), the alternating walk \(u,c,x,b,v\) is a four-edge path or a four-cycle. This completes both proofs.
+
+\sub{Changing the root}
+If the unique crossing is \(ac\) and its completing triple is \(acy\), then \(xy\notin G\). Indeed, the triple covering \(xy\) would be a distinct fourth triple together with \(xab,xcd,acy\), using at most seven vertices.
+\aside{The tripartite rectangle version is formalized in \texttt{lean/BES.lean}. The present argument also covers systems without a tripartition.}
+
+\pagehead{03\quad / \quad EXACT COUNTING}{A budget for missing crossings}
+Let \(m=|H|\), \(d_x=|L_x|\), and let \(P\) count unordered intersecting pairs of triples. Among these pairs let \(U\) count those with no crossing. In this note \(T\) counts loose triangles, triples of edges meeting pairwise at three distinct vertices.
+\[
+ P=\sum_x\binom{d_x}{2},\qquad \sum_xd_x=3m,\qquad P-U=3T.
+\]
+Indeed each intersecting pair with a crossing extends to one loose triangle by (1), and each such triangle contributes three pairs.
+
+\sub{Adjacencies from outside an edge}
+For \(e\in H\), \(v\notin e\), write \(j(e,v)=|N_G(v)\cap e|\). The value three is impossible. The three triples joining \(v\) to \(e\) would be distinct by linearity and together with \(e\) would use at most seven vertices. Let \(Z\) count the pairs with \(j=0\).
+
+The pairs with \(j=2\) correspond to loose triangles with one triple distinguished. They number \(3T\). Summing \(j\) by vertices in \(e\), then by its values, gives
+\[
+ \sum_x d_x(2d_x-2)=4P=(n-3)m-Z+3T.
+\]
+Eliminating \(T\) gives the exact identity
+\result{3P+U+Z=(n-3)m.}{(2)}
+For \(m>0\), separate the variance in the degree sum to get
+\[
+ m=\frac{n(2n+3)}{27}-
+ \frac{n}{27m}\left(3\sum_x(d_x-3m/n)^2+2U+2Z\right).
+\]
+Thus \(m\le n(2n+3)/27\) in the linear case. Add at most \(2n/5\) for general systems. The session notes associate the leading constant \(2/27\) with Gishboliner--Solymosi [GS26]. The calculation above is included in full.
+
+\sub{Equivalence using triangle removal}
+The shadow has exactly \(m+T\) triangles. A triangle either belongs to one triple or its three pairs come from distinct triples forming a loose triangle. The \(m\) triangles from triples are edge-disjoint.
+
+If \(T=o(n^3)\), the triangle removal lemma [CF12] destroys all triangles using \(o(n^2)\) edge deletions. Hence \(m=o(n^2)\). The converse follows from \(3T\le P\), \(d_x\le n/2\) and \(\sum_x d_x=3m\).
+\aside{The equivalence changes the statistic to be bounded. Its little-\(o\) assertion remains open.}
+
+\pagehead{04\quad / \quad BLOCK APPROXIMATION}{Rectangles in the shadow}
+\lead{Pages 4--5 reconstruct the asymptotic bound attributed to Wu--Peng [WP26]. The original argument has not been checked.}
+For a matrix \(M\), let \(M(S,T)\) denote the sum on \(S\times T\). Use normalized norms on the \(n^2\) entries, with
+\[
+ \norm{M}_{\cut}=n^{-2}\max_{S,T}|M(S,T)|.
+\]
+Here \(S,T\) are sets of indices and \(T\) in this display is unrelated to the triangle count.
+
+\sub{Two scales of approximation}
+For \(0<\eta<1\) there are nested partitions of the vertices with coarse and fine block averages \(B,F\) of \(A\). If the coarse partition has \(K\) classes, with \(K\) bounded in terms of \(\eta\) alone, we can ensure
+\result{\norm{A-B}_{\cut}\le\eta,\quad\norm{F-B}_1\le\eta,\quad
+\norm{A-F}_{\cut}\le\gamma=\eta^2/K^2.}{(3)}
+
+Start with one class. If the cut error exceeds \(\delta\), split each class by membership in both witnessing sets. The class count grows by at most a factor of four. On the witnessing rectangle the change in block means has the same sum as the error. Hence the normalized \(L^2\) norm of the change exceeds \(\delta\) by Cauchy--Schwarz.
+
+By orthogonality the energy, the squared \(L^2\) norm of the block means, grows by more than \(\delta^2\). It is bounded by one. First reach error \(\eta\). From a partition of size \(K\) at that accuracy, refine to error \(\eta^2/K^2\). If this raises energy by at most \(\eta^2\), the two partitions work by \(L^1\le L^2\). Otherwise restart from the finer partition. There are at most \(\eta^{-2}\) failures and each step has bounded cost in terms of the preceding size.
+
+\sub{One rectangle per link}
+Fix a coarse class \(X\). The rows of \(B\) on \(X\) are equal, with entries \(b_j\). Write
+\[
+ Y=\{j:b_j>1/2\},\qquad \beta_X=n^{-1}\sum_{j\in Y}(b_j-1/2).
+\]
+For each root \(z\), take all oriented pairs \((i,j)\in X\times Y\) with \(ij\in L_z\). Their sets of rows and columns \(S_z,T_z\) both have size \(m_z\), as the link is a matching. In the rectangle there are \(m_z\) matched ones. Each pair of matched positions allows at most one additional entry by (1). Opposite orientations of the same edge give diagonal zeros at both crossings. Thus
+\result{A(S_z,T_z)\le (m_z^2+m_z)/2.}{(4)}
+
+\pagehead{05\quad / \quad ASYMPTOTIC UPPER BOUND}{The coefficient one eighteenth}
+\sub{Controlling the excess above one half}
+Set \(h_z=\sum_{j\in T_z}(b_j-1/2)\). Each oriented shadow pair has a unique root. As \(Y\) is a union of classes and \(B\) preserves the sums on each coarse block,
+\[
+ \sum_z h_z=|X|\sum_{j\in Y} b_j(b_j-1/2)\ge |X|n\beta_X/2.
+\]
+Since \(m_z\ge2h_z\), Cauchy--Schwarz gives \(\sum_zm_zh_z\ge |X|^2n\beta_X^2/2\).
+Also \(B(S_z,T_z)=m_z^2/2+m_zh_z\). Use (4) and split \(B-A=(B-F)+(F-A)\). Each column belongs to at most \(|X|\) sets \(T_z\), since different roots require distinct partners in \(X\). By (3) and \(\sum_zm_z\le n|X|\),
+\[
+ \frac{|X|^2 n\beta_X^2}{2}\le\sum_zm_zh_z
+ \le \frac{n|X|}{2}+\gamma n^3+|X|\sum_{i\in X,j}|B_{ij}-F_{ij}|.
+\]
+Divide by \(|X|n^2/2\) and sum over classes of size at least \(\eta n/K\). The three upper terms contribute at most \(K/n,2\eta,2\eta\) respectively. Smaller classes have total weight below \(\eta\). By Cauchy--Schwarz,
+\[
+ \sum_X\frac{|X|}{n}\beta_X^2\le K/n+5\eta,\qquad
+ \norm{(B-1/2)_+}_1\le \sqrt{K/n+5\eta}.
+\]
+Thus \(D=\min(B,1/2)\) entrywise is within \(\eta+\sqrt{K/n+5\eta}\) of \(A\) in cut norm. Take \(\eta\) small first, then \(n\) large.
+
+\sub{Triangle density}
+Let \(p,Q,t\) be the means of \(M_{ij}, M_{ij}M_{ik}, M_{ij}M_{ik}M_{jk}\) over independent uniform indices. Replacing \(A\) by \(D\) changes these by at most one, two and three times the cut distance. Change one factor at a time, fix the third index and write the two remaining weights in \([0,1]\) as integrals of level indicators.
+
+For \(D\) the mean of \(D_{ij}(1/2-D_{ik})(1/2-D_{jk})\) is nonnegative. For \(A\), (1) gives at most \(d_x+\binom{d_x}{2}\) edges in the neighborhood of size \(2d_x\). Hence for \(A\)
+\[
+ Q-p/4-o(1)\le t\le Q/4+p/(2n),\qquad p^2\le Q.
+\]
+This gives \(3p^2\le p+o(1)\), hence \(p\le 1/3+o(1)\). Using \(p=6m/n^2\) and the initial deletion bound yields
+\result{f_3(n,7,4)\le n^2/18+o(n^2).}{[WP26]}
+\aside{Reconstructed from the session notes. The attribution to Wu--Peng has not been checked against the original.}
+
+\pagehead{06\quad / \quad TRIPARTITE SYSTEMS}{How paths are distributed}
+A uniform independent assignment of vertices to three parts keeps each triple with probability \(3!/3^3=2/9\) if we require all three parts to occur. Together with linearization and padding by isolated vertices, this suffices for the little-\(o\) question. Denote the parts by \(X,Y,Z\).
+
+\sub{Three projection counts}
+Let \(P_j(X)\) count components of exactly \(j\) edges in \(L_x\cup L_{x'}\), summed over unordered pairs of different roots in \(X\). Write \(U_X\) for pairs without a crossing rooted in \(X\), and \(W_X\) for all intersecting pairs rooted there. In this paragraph \(Z\) is a vertex part. In later notes \(W\) is a tensor.
+\result{P_3(X)=T,\qquad P_2(X)=U_Y+U_Z,\qquad W_X=U_X+T.}{(5)}
+A three-edge path alternates between two roots. Its outside edges belong to one link and the middle edge realizes the crossing. Every loose triangle has exactly one intersection in each part. Longer components are forbidden. This proves the first and third identities.
+
+A two-edge path centered in \(Y\) comes from triples \(xyz,x'yz'\). It extends exactly when \(xz'\) or \(x'z\) belongs to the shadow. Counting those with no extension and adding the paths centered in \(Z\) proves the second identity.
+
+\sub{A single link can realize any tournament}
+Fix a root \(x\) with triples \(xy_i z_i\) for \(1\le i\le q\). For each arrow \(i\to j\) of any tournament, add \(a_{ij}y_i z_j\) with a new, private root \(a_{ij}\in X\). The crossings recover the chosen tournament.
+
+The pairs in \(Y\times Z\) are all distinct, and the only root with two link edges is \(x\). Between any two of its pairs precisely one crossing occurs. Criterion (1) therefore proves admissibility.
+
+The private roots cost \(\binom q2\) extra vertices. A positive-density construction would need to reuse roots across many links. By (5) and page 3 it would suffice for the conjecture to show \(P_3(X)=o(n^3)\) in every tripartite admissible sequence.
+\sub{Sources and scope}
+\aside{[GS23] Gy\'arf\'as--S\'ark\"ozy, path and coloring formulations. [CF12] Conlon--Fox, graph removal. [GS26] Gishboliner--Solymosi, counting comparison. [WP26] Wu--Peng, unchecked attribution. Links and verification details are in \texttt{docs/REFERENCES.md}.}
+\end{document}
